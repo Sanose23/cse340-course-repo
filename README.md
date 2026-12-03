@@ -1,6 +1,6 @@
 # CSE 340 Service Network
 
-Joseph Lawal's W05 Authentication and Authorization implementation, following the [Service Network v2 assignment](https://byui-cse.github.io/cse340-ww-course-v2/week05/assignment.html) and its learning/team activities. Week 5 is verified locally; the hosted site below remains on the committed Week 4 release until deployment is authorized.
+Joseph Lawal's W05 Authentication and Authorization implementation, following the [Service Network v2 assignment](https://byui-cse.github.io/cse340-ww-course-v2/week05/assignment.html) and its learning/team activities. Week 5 registration, login, and role checks were verified on the hosted site below after applying the auth migration.
 
 Live site: <https://cse340-course-repo-lvip.onrender.com>
 
@@ -21,7 +21,7 @@ Open <http://127.0.0.1:3000>. In another terminal, run `npm run verify`. The exi
 
 Run `npm run verify:w05` with `DB_URL` pointing to disposable loopback PostgreSQL. It checks registration, bcrypt hashing, login/logout, session rotation, guest/regular/admin access, direct POST protection, link visibility, and users-page privacy. `npm run verify:w04` and `npm run verify:w03` remain regression suites. Never use the hosted database for these write-heavy checks. The older W02 suite has a stale fixed-date upcoming-project expectation.
 
-Production runs with `npm start` and requires the database URL and private `SESSION_SECRET`. HTTPS cookies and the hosting proxy are configured for production. `src/migrations/w04-project-title.sql` expanded Joseph's hosted title column to 200 characters on November 16, 2026 without replacing records. Setup and migrations never run on startup. Future publishing must continue to verify Joseph's isolated GitHub and Render identities through `cse340-joseph status`; never use another student's account.
+Production runs with `npm start` and requires the database URL and private `SESSION_SECRET`. HTTPS cookies and the hosting proxy are configured for production. `src/migrations/w04-project-title.sql` expanded the project title column, and `src/migrations/w05-auth.sql` added roles and users to the existing hosted database without replacing records. Apply migrations separately before deploying code that needs them; they do not run on startup. Verify Joseph's isolated GitHub and Render identities through `cse340-joseph status` before publishing.
 
 ## Pages
 
@@ -34,6 +34,7 @@ Production runs with `npm start` and requires the database URL and private `SESS
 - `/new-organization`, `/new-project`, and `/new-category` display validated create forms linked from the directory pages.
 - `/edit-organization/:id`, `/edit-project/:id`, and `/edit-category/:id` display prepopulated update forms linked from the detail pages.
 - `/assign-categories/:projectId` edits checkbox assignments. `/project/:projectId/assign-categories` supports the alternate route named in the lesson.
+- `/register` and `/login` are public. `/dashboard` requires authentication. `/users` and all directory management forms require the admin role.
 
 The organizations and public images come from the official learning activities. Project dates, locations and additional events are sample data. Every seeded project has a sponsor and at least one category. Newly created projects can receive categories afterward; selecting none intentionally clears a project's category assignments.
 
@@ -46,6 +47,7 @@ The organizations and public images come from the official learning activities. 
 - [W05 original coaching prompt](docs/w05-coaching-prompt.txt)
 - [W05 status update draft](docs/w05-status-update.txt)
 - [W05 submission checklist](docs/w05-submission-checklist.md)
+- [W05 hosted verification evidence](docs/evidence/w05/deployment.json)
 - [W04 completion summary](docs/w04-completion-summary.md)
 - [W04 rubric evidence and lesson discrepancies](docs/w04-assignment-review.md)
 - [W04 team activity discussion responses](docs/w04-team-activity.md)

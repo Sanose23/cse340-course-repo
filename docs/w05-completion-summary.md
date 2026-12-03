@@ -16,8 +16,10 @@ A protected dashboard shows the current account. Admins additionally see a link 
 - JavaScript syntax and representative EJS renders passed throughout implementation.
 - Real headless Chrome on a 375-pixel viewport verified Joseph's registration, login, dashboard persistence, regular-user denial, logout, labeled required controls, and no horizontal overflow. Evidence is in `docs/evidence/w05`.
 
-## External status
+## Hosted registration fix
 
-Week 5 has not been deployed, committed, pushed, or submitted. The two existing free Render databases are currently available beyond the course end, so the destructive database-recreation activity was documented rather than performed without deployment authorization. The official grader admin exists only in disposable local verification; deployment must create and promote it in each learner's own hosted database.
+Render auto-deployed Week 5 commit `7482be2` before its database migration ran. On December 3, 2026, the additive auth migration created the missing `roles` and `users` tables without replacing the database or changing any existing directory records. Live end-to-end checks confirmed registration, hashed password storage, regular and admin login, logout, and role enforcement. Both temporary accounts were removed. See [hosted evidence](evidence/w05/deployment.json).
+
+No account using the published shared admin password was enabled on the public site. Persistent grader access still needs a private credential or an access-restricted grading environment. No Canvas resubmission was made.
 
 The coaching transcript is an explicitly labeled AI-authored rehearsal, not Joseph Lawal's actual responses or evidence of the required 30-minute discussion. Team and reflection documents are drafts grounded in real code, not participation claims. AI assistance is disclosed; the learner must understand submitted work and follow the course policy.

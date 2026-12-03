@@ -1,0 +1,25 @@
+{
+  "student": "Joseph Lawal",
+  "site": "https://cse340-course-repo-lvip.onrender.com",
+  "sourceCommit": "7482be2330b047fb0c9f0cbd56ec86b49dfb3460",
+  "renderDeployment": "dep-dc3cbltg1s2s73eeo910",
+  "verifiedOn": "2026-12-03",
+  "incident": "The deployed application had no roles or users table in its database.",
+  "migration": "src/migrations/w05-auth.sql",
+  "existingDirectoryDataPreserved": {
+    "organizations": 4,
+    "projects": 16,
+    "categories": 5,
+    "projectCategoryLinks": 25
+  },
+  "hostedChecks": {
+    "regularRegistration": "passed",
+    "passwordHashVerified": true,
+    "defaultUserRole": "verified",
+    "regularLoginAndLogout": "passed",
+    "guestAndRegularUserBlockedFromUserDirectory": true,
+    "temporaryAdministratorLoginAndUserDirectory": "passed",
+    "temporaryAccountsRemoved": true
+  },
+  "publicSharedGraderAccountEnabled": false
+}

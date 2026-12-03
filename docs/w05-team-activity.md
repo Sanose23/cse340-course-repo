@@ -8,7 +8,7 @@ Course source: <https://byui-cse.github.io/cse340-ww-course-v2/week05/team-activ
 
 The user lookup joins `roles` so authenticated session data includes `role_name`. `requireRole(role)` is a middleware factory that redirects unauthenticated requests to login and redirects authenticated users with the wrong role to the dashboard. Every organization, project, category, and category-assignment management route uses `requireRole('admin')` for both GET and POST. EJS shows those links only to admins.
 
-The dedicated grader account is exercised in the local W05 verifier by registering `admin@example.com` with the course-provided test password and promoting that row to the admin role in a disposable schema. The setup SQL does not publish a reusable password hash. Hosted creation and promotion remain part of an authorized deployment.
+The local W05 verifier exercises the course-provided grader credentials in a disposable schema. On the live site, a separate temporary account with a randomly generated password was registered, promoted, used to verify admin access, and removed. The course's shared admin password is not enabled on the public site.
 
 ## Discussion responses
 
