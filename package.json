@@ -1,7 +1,7 @@
 {
   "name": "cse340",
   "version": "1.0.0",
-  "description": "CSE 340 Service Network: W05 Authentication and Authorization",
+  "description": "CSE 340 Service Network: W06 Project Volunteering",
   "main": "server.js",
   "engines": {
     "node": "22.x"
@@ -14,6 +14,7 @@
     "verify:w03": "node --env-file-if-exists=.env scripts/verify-w03.js",
     "verify:w04": "W04_ADMIN_BYPASS=true node --env-file-if-exists=.env scripts/verify-w04.js",
     "verify:w05": "node --env-file-if-exists=.env scripts/verify-w05.js",
+    "verify:w06": "node --env-file-if-exists=.env scripts/verify-w06.js",
     "db:setup": "node --env-file-if-exists=.env scripts/setup-db.js"
   },
   "author": "Joseph Lawal",

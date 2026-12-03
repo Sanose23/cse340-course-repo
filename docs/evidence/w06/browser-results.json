@@ -1,0 +1,25 @@
+{
+  "student": "Joseph Lawal",
+  "environment": "Disposable loopback PostgreSQL",
+  "browser": "Headless Chrome",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 900,
+      "guestsDoNotSeeActions": true,
+      "registrationAndLogin": true,
+      "twoSignupsPersisted": true,
+      "dashboardAndDetailWithdrawal": true,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "guestsDoNotSeeActions": true,
+      "registrationAndLogin": true,
+      "twoSignupsPersisted": true,
+      "dashboardAndDetailWithdrawal": true,
+      "horizontalOverflow": false
+    }
+  ]
+}

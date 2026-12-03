@@ -11,6 +11,24 @@
         <div><dt>Location</dt><dd><%= project.location %></dd></div>
         <div><dt>Partner</dt><dd><a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a></dd></div>
       </dl>
+      <% if (volunteerToken) { %>
+        <section class="detail-panel volunteer-panel" aria-labelledby="volunteer-heading">
+          <h2 id="volunteer-heading">Volunteering</h2>
+          <% if (volunteering) { %>
+            <p>You are volunteering for this project.</p>
+            <form action="/project/<%= project.project_id %>/volunteer/remove" method="post">
+              <input type="hidden" name="volunteerToken" value="<%= volunteerToken %>">
+              <button type="submit" class="button button-secondary">Remove my signup</button>
+            </form>
+          <% } else { %>
+            <p>Sign up to add this project to your dashboard.</p>
+            <form action="/project/<%= project.project_id %>/volunteer" method="post">
+              <input type="hidden" name="volunteerToken" value="<%= volunteerToken %>">
+              <button type="submit" class="button button-primary">Volunteer for this project</button>
+            </form>
+          <% } %>
+        </section>
+      <% } %>
       <% if (user?.role_name === 'admin') { %><div class="button-group"><a class="button button-secondary" href="/edit-project/<%= project.project_id %>">Edit Project</a></div><% } %>
     </div>
     <aside class="detail-panel" aria-labelledby="category-tags-heading">

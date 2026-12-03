@@ -1,0 +1,9 @@
+W06 60-SECOND STATUS UPDATE DRAFT
+Student: Joseph Lawal
+Course source: https://byui-cse.github.io/cse340-ww-course-v2/week06/ponder.html
+
+AI-assisted draft based on the implemented feature and test results. Review it against your own experience before submitting.
+
+A positive result this week is that the dashboard now gives volunteers one place to review their projects and cancel a signup. I found it useful to trace a cancellation from the form to the protected route and the database query. The tricky part was checking that a cancellation removes only the signed-in user's row, even when another person volunteered for the same project. Testing the project page and dashboard together showed that both display the updated state after the redirect.
+
+Next week I would test database upgrades as well as fresh installs. Week 05 showed how a live page can load while its database tables are missing. Before submitting Week 06, my main concern is confirming the migration and the full signup and cancellation flow on the hosted site.

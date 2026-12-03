@@ -49,6 +49,14 @@ CREATE TABLE users (
 
 CREATE INDEX users_role_id_idx ON users (role_id);
 
+CREATE TABLE project_volunteer (
+    user_id INTEGER NOT NULL REFERENCES users (user_id) ON DELETE CASCADE,
+    project_id INTEGER NOT NULL REFERENCES project (project_id) ON DELETE CASCADE,
+    PRIMARY KEY (user_id, project_id)
+);
+
+CREATE INDEX project_volunteer_project_id_idx ON project_volunteer (project_id);
+
 INSERT INTO roles (role_name, role_description)
 VALUES
 ('user', 'Standard user with basic access'),

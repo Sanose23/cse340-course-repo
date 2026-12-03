@@ -11,5 +11,28 @@
     </dl>
     <% if (account.role_name === 'admin') { %><div class="button-group"><a class="button button-primary" href="/users">View Registered Users</a></div><% } %>
   </section>
+  <section class="account-panel volunteer-panel" aria-labelledby="volunteer-projects-heading">
+    <h2 id="volunteer-projects-heading">My Volunteer Projects</h2>
+    <% if (volunteerProjects.length === 0) { %>
+      <p>You have not volunteered for any projects yet.</p>
+      <a class="button button-secondary" href="/projects">Browse service projects</a>
+    <% } else { %>
+      <ul class="volunteer-list">
+        <% for (const project of volunteerProjects) { %>
+          <li>
+            <div>
+              <h3><a href="/project/<%= project.project_id %>"><%= project.title %></a></h3>
+              <p><time datetime="<%= project.date %>"><%= new Date(`${project.date}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }) %></time> · <%= project.location %></p>
+              <p>Hosted by <%= project.organization_name %></p>
+            </div>
+            <form action="/dashboard/volunteer/<%= project.project_id %>/remove" method="post">
+              <input type="hidden" name="volunteerToken" value="<%= volunteerToken %>">
+              <button type="submit" class="button button-secondary" aria-label="Remove my signup for <%= project.title %>">Remove my signup</button>
+            </form>
+          </li>
+        <% } %>
+      </ul>
+    <% } %>
+  </section>
 </main>
 <%- include('partials/footer') %>

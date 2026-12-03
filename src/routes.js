@@ -44,6 +44,8 @@ import {
   registrationValidation,
   loginValidation,
 } from './controllers/users.js';
+import { volunteerForProject, leaveProject, leaveProjectFromDashboard } from './controllers/volunteers.js';
+import { requireVolunteerToken } from './middleware/volunteer-token.js';
 import { testErrorPage } from './controllers/errors.js';
 import { asyncHandler } from './utilities/async-handler.js';
 
@@ -56,7 +58,8 @@ router.get('/login', showLoginForm);
 router.post('/login', loginValidation, asyncHandler(processLoginForm));
 router.get('/logout', asyncHandler(processLogout));
 router.post('/logout', asyncHandler(processLogout));
-router.get('/dashboard', requireLogin, showDashboard);
+router.get('/dashboard', requireLogin, asyncHandler(showDashboard));
+router.post('/dashboard/volunteer/:id/remove', requireLogin, requireVolunteerToken, asyncHandler(leaveProjectFromDashboard));
 router.get('/users', requireRole('admin'), asyncHandler(showUsersPage));
 router.get('/organizations', asyncHandler(showOrganizationsPage));
 router.get('/organization/:id', asyncHandler(showOrganizationDetailsPage));
@@ -66,6 +69,8 @@ router.get('/edit-organization/:id', requireRole('admin'), asyncHandler(showEdit
 router.post('/edit-organization/:id', requireRole('admin'), organizationValidation, organizationLogoValidation, asyncHandler(processEditOrganizationForm));
 router.get('/projects', asyncHandler(showProjectsPage));
 router.get('/project/:id', asyncHandler(showProjectDetailsPage));
+router.post('/project/:id/volunteer', requireLogin, requireVolunteerToken, asyncHandler(volunteerForProject));
+router.post('/project/:id/volunteer/remove', requireLogin, requireVolunteerToken, asyncHandler(leaveProject));
 router.get('/new-project', requireRole('admin'), asyncHandler(showNewProjectForm));
 router.post('/new-project', requireRole('admin'), projectValidation, asyncHandler(processNewProjectForm));
 router.get('/edit-project/:id', requireRole('admin'), asyncHandler(showEditProjectForm));

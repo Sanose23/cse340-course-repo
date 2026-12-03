@@ -2,6 +2,8 @@ import { body } from 'express-validator';
 import { getUpcomingProjects, getProjectDetails, createProject, updateProject } from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
 import { getAllOrganizations, getOrganizationDetails } from '../models/organizations.js';
+import { isVolunteering } from '../models/volunteers.js';
+import { getVolunteerToken } from '../middleware/volunteer-token.js';
 import {
   requireRecordId,
   requireRecord,
@@ -52,21 +54,17 @@ const showProjectsPage = async (req, res) => {
 };
 
 const showProjectDetailsPage = async (req, res) => {
-  const projectId = req.params.id;
-  if (!/^\d+$/.test(projectId)) {
-    const error = new Error('Service project not found');
-    error.status = 404;
-    throw error;
-  }
-  const project = await getProjectDetails(projectId);
-  if (!project) {
-    const error = new Error('Service project not found');
-    error.status = 404;
-    throw error;
-  }
-  const categories = await getCategoriesByProjectId(projectId);
-  const title = project.title;
-  res.render('project', { title, currentPath: '/projects', project, categories });
+  const projectId = requireRecordId(req.params.id, 'Service project');
+  const project = requireRecord(await getProjectDetails(projectId), 'Service project');
+  const userId = req.session.user?.user_id;
+  const [categories, volunteering] = await Promise.all([
+    getCategoriesByProjectId(projectId),
+    userId ? isVolunteering(userId, projectId) : false,
+  ]);
+  const volunteerToken = userId ? getVolunteerToken(req) : null;
+  res.vary('Cookie');
+  if (userId) res.set('Cache-Control', 'no-store');
+  res.render('project', { title: project.title, currentPath: '/projects', project, categories, volunteering, volunteerToken });
 };
 
 const showNewProjectForm = async (req, res) => {

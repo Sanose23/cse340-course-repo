@@ -1,6 +1,8 @@
 import bcrypt from 'bcrypt';
 import { body } from 'express-validator';
 import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
+import { getVolunteerProjects } from '../models/volunteers.js';
+import { getVolunteerToken } from '../middleware/volunteer-token.js';
 import { getFormData, rememberFormData, redirectWithSession, redirectValidationErrors } from '../utilities/forms.js';
 
 const registrationFields = ['name', 'email'];
@@ -56,6 +58,7 @@ const processLoginForm = async (req, res) => {
   }
   await regenerateSession(req);
   req.session.user = user;
+  getVolunteerToken(req);
   req.flash('success', 'Login successful!');
   await redirectWithSession(req, res, '/dashboard');
 };
@@ -84,7 +87,14 @@ const requireRole = (role) => (req, res, next) => {
   return next();
 };
 
-const showDashboard = (req, res) => res.render('dashboard', { title: 'Dashboard', currentPath: '/dashboard', account: req.session.user });
+const showDashboard = async (req, res) => {
+  const account = req.session.user;
+  const volunteerProjects = await getVolunteerProjects(account.user_id);
+  const volunteerToken = getVolunteerToken(req);
+  res.set('Cache-Control', 'no-store');
+  res.render('dashboard', { title: 'Dashboard', currentPath: '/dashboard', account, volunteerProjects, volunteerToken });
+};
+
 const showUsersPage = async (req, res) => res.render('users', { title: 'Registered Users', currentPath: '/users', users: await getAllUsers() });
 
 export { showUserRegistrationForm, processUserRegistrationForm, showLoginForm, processLoginForm, processLogout, requireLogin, requireRole, showDashboard, showUsersPage, registrationValidation, loginValidation };

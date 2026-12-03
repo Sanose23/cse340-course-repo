@@ -1,6 +1,6 @@
 # CSE 340 Service Network
 
-Joseph Lawal's W05 Authentication and Authorization implementation, following the [Service Network v2 assignment](https://byui-cse.github.io/cse340-ww-course-v2/week05/assignment.html) and its learning/team activities. Week 5 registration, login, and role checks were verified on the hosted site below after applying the auth migration.
+Joseph Lawal's Week 06 project volunteering follows the [Service Network v2 assignment](https://byui-cse.github.io/cse340-ww-course-v2/week06/assignment.html). The feature is verified locally and has not been deployed. The Week 05 hosted registration repair is recorded separately.
 
 Live site: <https://cse340-course-repo-lvip.onrender.com>
 
@@ -19,9 +19,9 @@ npm run dev
 
 Open <http://127.0.0.1:3000>. In another terminal, run `npm run verify`. The existing course database has already been initialized; do not run setup again against it.
 
-Run `npm run verify:w05` with `DB_URL` pointing to disposable loopback PostgreSQL. It checks registration, bcrypt hashing, login/logout, session rotation, guest/regular/admin access, direct POST protection, link visibility, and users-page privacy. `npm run verify:w04` and `npm run verify:w03` remain regression suites. Never use the hosted database for these write-heavy checks. The older W02 suite has a stale fixed-date upcoming-project expectation.
+Run `npm run verify:w06` with `DB_URL` pointing to disposable loopback PostgreSQL. It checks volunteer signup, account isolation, both withdrawal paths, form protection, migration safety, and database error recovery. `npm run verify:w05`, `npm run verify:w04`, and `npm run verify:w03` remain regression suites. Never use the hosted database for these tests. The older W02 suite has a stale fixed-date upcoming-project expectation.
 
-Production runs with `npm start` and requires the database URL and private `SESSION_SECRET`. HTTPS cookies and the hosting proxy are configured for production. `src/migrations/w04-project-title.sql` expanded the project title column, and `src/migrations/w05-auth.sql` added roles and users to the existing hosted database without replacing records. Apply migrations separately before deploying code that needs them; they do not run on startup. Verify Joseph's isolated GitHub and Render identities through `cse340-joseph status` before publishing.
+Production runs with `npm start` and requires the database URL and a private `SESSION_SECRET`. The Week 05 migration added the auth tables to Joseph's hosted database without replacing records. For Week 06, confirm that the auth tables are present, then apply `src/migrations/w06-volunteers.sql` before pushing code that could auto-deploy. Do not rerun the full setup against an existing database. Verify Joseph's isolated GitHub and Render identities through `cse340-joseph status` before publishing.
 
 ## Pages
 
@@ -35,11 +35,16 @@ Production runs with `npm start` and requires the database URL and private `SESS
 - `/edit-organization/:id`, `/edit-project/:id`, and `/edit-category/:id` display prepopulated update forms linked from the detail pages.
 - `/assign-categories/:projectId` edits checkbox assignments. `/project/:projectId/assign-categories` supports the alternate route named in the lesson.
 - `/register` and `/login` are public. `/dashboard` requires authentication. `/users` and all directory management forms require the admin role.
+- Signed-in users can volunteer or withdraw on `/project/:id`. The dashboard lists their own projects and supports withdrawal from each one.
 
 The organizations and public images come from the official learning activities. Project dates, locations and additional events are sample data. Every seeded project has a sponsor and at least one category. Newly created projects can receive categories afterward; selecting none intentionally clears a project's category assignments.
 
 ## Implementation and verification
 
+- [W06 assignment review](docs/w06-assignment-review.md)
+- [W06 status update draft](docs/w06-status-update.txt)
+- [W06 deployment and submission checklist](docs/w06-submission-checklist.md)
+- [W06 desktop and mobile browser evidence](docs/evidence/w06/browser-results.json)
 - [W05 completion summary](docs/w05-completion-summary.md)
 - [W05 rubric evidence](docs/w05-assignment-review.md)
 - [W05 team activity responses](docs/w05-team-activity.md)
@@ -66,4 +71,4 @@ The organizations and public images come from the official learning activities. 
 
 EJS views are in `src/views`, with shared partials and dedicated error templates. The stylesheet is `public/css/main.css`. JavaScript uses ESM imports/exports, arrow functions, and async/await. `<%- %>` is used only for trusted partial includes; template data uses `<%= %>`.
 
-`src/setup.sql` creates and seeds `organization`, `project`, `category`, and `project_category`. Parameterized query functions live in `src/models`; request coordination lives in `src/controllers`; route declarations live in `src/routes.js`; and `server.js` handles application setup and middleware. Async controllers forward failures to centralized error middleware. Missing routes and resources return HTTP 404, while unexpected failures return HTTP 500.
+`src/setup.sql` creates the directory, account, and volunteering tables. It seeds the directory and roles, not users or signups. Parameterized query functions live in `src/models`; request coordination lives in `src/controllers`; route declarations live in `src/routes.js`; and `server.js` handles application setup and middleware. Async controllers forward failures to centralized error middleware. Missing routes and resources return HTTP 404, while unexpected failures return HTTP 500.
