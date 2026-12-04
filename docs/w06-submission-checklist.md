@@ -12,14 +12,15 @@ Render site: <https://cse340-course-repo-lvip.onrender.com>
 - W06 integration tests, W03 through W05 regressions, and desktop/mobile browser tests passed.
 - The [rubric evidence](w06-assignment-review.md) and [status update draft](w06-status-update.txt) are ready for review.
 
-## Before turning in the live URLs
+## Verified on Render
 
-1. Use `cse340-joseph status` to confirm Joseph's GitHub and Render accounts and repository, and use the isolated wrapper for publishing and deployment. Check that the intended database is still available and preserve its existing project and account records.
-2. Confirm the Week 05 auth tables and roles still exist on the intended database. If they are missing on an existing directory database, apply `src/migrations/w05-auth.sql` before the volunteer migration. Do not re-run the full setup against an existing database.
-3. Apply `src/migrations/w06-volunteers.sql` before deploying. The Week 06 commit skips Render auto-deployment so that the migration can run first. Confirm the table exists and then deploy `main` when authorized.
-4. Verify the hosted project and dashboard flows with a disposable account: sign up for two projects, withdraw from both entry points, confirm the guest controls are hidden, and confirm logout still works. Remove the disposable account and its signup data.
-5. Submit Joseph's repository and verified hosted site URL in Canvas. Review and submit the reflection separately.
+- Week 06 commit `403422b` is live on Joseph's existing Render service. See [deployment evidence](evidence/w06/deployment.json).
+- `src/migrations/w06-volunteers.sql` added the volunteer table to the existing PostgreSQL database before deployment. The directory, accounts, and roles were preserved. The database was not replaced or reseeded.
+- Live registration, login, two persisted volunteer signups, both withdrawal paths, guest protection, and logout passed. The temporary account and its signup data were removed.
+- Render lists December 11, 2026 as the free database expiry. Export any needed data before that date.
 
-Hosted database migration, deployment, and Canvas submission remain outstanding.
+## Submission
+
+Submit the repository and verified Render URL in Canvas. Review the reflection draft against your own experience and submit the status update separately. Canvas submission was not performed.
 
 Course source: [W06 Additional Feature](https://byui-cse.github.io/cse340-ww-course-v2/week06/assignment.html).

@@ -11,7 +11,7 @@ Course source: [W06 Additional Feature](https://byui-cse.github.io/cse340-ww-cou
 | Project details | A guest sees no volunteer controls. A signed-in account can volunteer or withdraw and see the saved result on the project page. Route middleware requires login and verifies the submitted session token before the controller changes data. |
 | Dashboard | The private dashboard lists the signed-in account's projects, partners, dates, and locations. Removing one signup returns to the dashboard and leaves the user's other projects and other volunteers' signups intact. |
 | Code organization | Routes apply middleware, controllers derive the account from the session and pick redirects, models own database queries, and EJS displays escaped values. The existing error pages handle missing projects and database failures. |
-| Deployment and professional style | Local Chrome checks passed on 1280px desktop and 375px mobile. The Week 06 commit skips auto-deployment until the new database table is in place. Hosted verification remains outstanding. |
+| Deployment and professional style | Local Chrome checks passed on 1280px desktop and 375px mobile. Week 06 was deployed after the additive migration. Live signup, withdrawal from both pages, and guest protection passed. See [hosted evidence](evidence/w06/deployment.json). |
 
 `npm run verify:w06` passed against disposable PostgreSQL. It covers the two sides of the many-to-many relationship, duplicate requests, role and account isolation, rejected form tokens and IDs, both withdrawal paths, migration reapplication, foreign-key cleanup, and recovery after a database error. W03, W04, and W05 regressions also passed in Joseph's repository.
 

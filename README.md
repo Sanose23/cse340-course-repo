@@ -1,6 +1,6 @@
 # CSE 340 Service Network
 
-Joseph Lawal's Week 06 project volunteering follows the [Service Network v2 assignment](https://byui-cse.github.io/cse340-ww-course-v2/week06/assignment.html). The feature is verified locally and has not been deployed. The Week 05 hosted registration repair is recorded separately.
+Joseph Lawal's Week 06 project volunteering follows the [Service Network v2 assignment](https://byui-cse.github.io/cse340-ww-course-v2/week06/assignment.html). Signup and both withdrawal paths were verified on the hosted site after applying the additive migration to the existing database. The Week 05 hosted registration repair is recorded separately.
 
 Live site: <https://cse340-course-repo-lvip.onrender.com>
 
@@ -44,6 +44,7 @@ The organizations and public images come from the official learning activities. 
 - [W06 assignment review](docs/w06-assignment-review.md)
 - [W06 status update draft](docs/w06-status-update.txt)
 - [W06 deployment and submission checklist](docs/w06-submission-checklist.md)
+- [W06 hosted deployment evidence](docs/evidence/w06/deployment.json)
 - [W06 desktop and mobile browser evidence](docs/evidence/w06/browser-results.json)
 - [W05 completion summary](docs/w05-completion-summary.md)
 - [W05 rubric evidence](docs/w05-assignment-review.md)

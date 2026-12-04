@@ -21,4 +21,4 @@ Course source: <https://byui-cse.github.io/cse340-ww-course-v2/week05/assignment
 - The published grader credentials are tested only in the disposable local schema. A temporary admin with a random password verified the hosted dashboard and user directory, then was removed. The fixed-password grader requirement remains unmet on the public site.
 - The existing Render database was preserved. Render listed an expiry of December 11, 2026 during verification.
 
-No grade, Canvas resubmission, or learner participation is claimed. See [hosted evidence](evidence/w05/deployment.json) for the registration repair and live checks.
+No grade, Canvas resubmission, or learner participation is claimed. See [hosted evidence](evidence/w05/deployment.json) for the registration repair and live checks, and [mock-account results](evidence/w05/mock-account-results.md) for the five isolated login and access checks.

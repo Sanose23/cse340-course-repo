@@ -1,0 +1,35 @@
+{
+  "student": "Joseph Lawal",
+  "verifiedOn": "2026-12-03",
+  "repository": "https://github.com/Sanose23/cse340-course-repo",
+  "site": "https://cse340-course-repo-lvip.onrender.com",
+  "sourceCommit": "403422b8da68ea2426a0cae8e0cb6755cf849f31",
+  "renderService": "srv-dbn58su7bikc73cu20tg",
+  "renderDeployment": "dep-dc8n2amk1f9s73fcjre0",
+  "database": {
+    "id": "dpg-dbq6sngae00c73fp9e2g-a",
+    "region": "ohio",
+    "plan": "free",
+    "expiresAt": "2026-12-11T13:32:14.925806Z",
+    "migration": "src/migrations/w06-volunteers.sql",
+    "existingRowsPreserved": true,
+    "preservedCounts": {
+      "organizations": 4,
+      "projects": 16,
+      "categories": 5,
+      "projectCategoryLinks": 25,
+      "accounts": 0
+    }
+  },
+  "hostedChecks": {
+    "publicPages": "passed",
+    "guestProtection": "passed",
+    "registration": "passed",
+    "login": "passed",
+    "twoSignupsPersisted": true,
+    "dashboardWithdrawal": "passed",
+    "projectWithdrawal": "passed",
+    "logout": "passed",
+    "temporaryAccountAndSignupsRemoved": true
+  }
+}
