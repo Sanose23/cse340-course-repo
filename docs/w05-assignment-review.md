@@ -18,7 +18,7 @@ Course source: <https://byui-cse.github.io/cse340-ww-course-v2/week05/assignment
 - Login errors do not reveal whether an email exists. Successful login regenerates the session ID before storing an allowlisted user object.
 - Logout destroys the authenticated session and clears the session cookie.
 - The `users.role_id` foreign key is required. `src/setup.sql` seeds only `user` and `admin` roles, never a plaintext or hashed user account.
-- The published grader credentials are tested only in the disposable local schema. A temporary admin with a random password verified the hosted dashboard and user directory, then was removed. The fixed-password grader requirement remains unmet on the public site.
+- The required grader account `admin@example.com` was registered through the hosted site's form, giving bcrypt the password `cse340!`, and then promoted to `admin` with the documented role update. Live sign-in, the admin dashboard role, and the `/users` directory were verified. Because the course publishes that password, replace or remove the account after grading. See [grader-account evidence](evidence/w05/grader-account.json).
 - The existing Render database was preserved. Render listed an expiry of December 11, 2026 during verification.
 
 No grade, Canvas resubmission, or learner participation is claimed. See [hosted evidence](evidence/w05/deployment.json) for the registration repair and live checks, and [mock-account results](evidence/w05/mock-account-results.md) for the five isolated login and access checks.

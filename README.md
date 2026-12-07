@@ -54,6 +54,8 @@ The organizations and public images come from the official learning activities. 
 - [W05 status update draft](docs/w05-status-update.txt)
 - [W05 submission checklist](docs/w05-submission-checklist.md)
 - [W05 hosted verification evidence](docs/evidence/w05/deployment.json)
+- [W05 grader-account evidence](docs/evidence/w05/grader-account.json)
+- [W05 mock-account results](docs/evidence/w05/mock-account-results.md)
 - [W04 completion summary](docs/w04-completion-summary.md)
 - [W04 rubric evidence and lesson discrepancies](docs/w04-assignment-review.md)
 - [W04 team activity discussion responses](docs/w04-team-activity.md)

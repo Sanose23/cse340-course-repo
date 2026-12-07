@@ -1,0 +1,28 @@
+{
+  "student": "Joseph Lawal",
+  "verifiedOn": "2026-12-04",
+  "site": "https://cse340-course-repo-lvip.onrender.com",
+  "databaseId": "dpg-dbq6sngae00c73fp9e2g-a",
+  "courseSource": "https://byui-cse.github.io/cse340-ww-course-v2/week05/assignment.html",
+  "requirement": "Dedicated admin testing account admin@example.com with password cse340!",
+  "setup": {
+    "registeredThroughApplication": true,
+    "passwordStoredAsBcryptHash": true,
+    "promotedWithDocumentedRoleUpdate": true,
+    "promotionLimitedToGraderEmail": true,
+    "accountsBeforeSetup": 1,
+    "accountsAfterSetup": 2,
+    "preExistingAccountModified": false,
+    "directoryRecordsChanged": false
+  },
+  "liveChecks": {
+    "exactCredentialsAccepted": true,
+    "sessionCookieSecureAndHttpOnly": true,
+    "dashboardRole": "admin",
+    "userDirectoryAccessible": true,
+    "passwordHashAndPlainPasswordNotRendered": true,
+    "logout": "passed",
+    "guestDeniedUserDirectory": true
+  },
+  "exposureNote": "The course-required shared password is now active on this public Render site. Replace or remove this account once grading is complete."
+}
